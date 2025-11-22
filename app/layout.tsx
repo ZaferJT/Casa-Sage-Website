@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Luxury Short-Term Rental | Book Direct",
-  description: "Book your perfect getaway directly. Beautiful accommodations with easy check-in.",
+  title: "Sage — Minimal Stays, Elevated",
+  description: "Calm, cinematic hospitality crafted with glassmorphic elegance and effortless booking.",
 };
 
 export default function RootLayout({
@@ -29,9 +30,8 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Navigation />
-        <main>
-          {children}
-        </main>
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );
