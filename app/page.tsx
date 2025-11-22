@@ -1,150 +1,318 @@
 import Link from 'next/link';
+import GlassCard from '@/components/GlassCard';
+import Reveal from '@/components/Reveal';
+import HeroOrb from '@/components/HeroOrb';
 import ImageGallery from '@/components/ImageGallery';
 
-// Generate image list - 25.jpg as main, then floor plan, then other images
-const images = [
-  '25.jpg', // Main featured image
-  'all_floors_5700_etiwanda_avenue_252_tarzana_without_dim.jpg',
+const heroHighlights = [
+  { title: 'Instant comfort', detail: 'Soft light, calm palette, effortless controls.' },
+  { title: 'Curated stays', detail: 'Every detail pared back to the essentials.' },
+  { title: 'Concierge calm', detail: 'Quiet service whenever you need it.' },
+];
+
+const featureCards = [
+  {
+    title: 'Silent climate',
+    copy: 'Adaptive temperature that feels invisible yet precise.',
+  },
+  {
+    title: 'Gallery-grade light',
+    copy: 'Layered glow and shadow for a cinematic, serene mood.',
+  },
+  {
+    title: 'Seamless arrival',
+    copy: 'Guided check-in with private access and responsive support.',
+  },
+  {
+    title: 'Wellness-first',
+    copy: 'Airy volumes, breathable materials, restorative calm.',
+  },
+  {
+    title: 'Analog-friendly tech',
+    copy: 'Smart controls hidden in plain sight, never loud.',
+  },
+  {
+    title: 'Quiet zones',
+    copy: 'Every room tuned for privacy and focus.',
+  },
+];
+
+const testimonials = [
+  {
+    quote: 'It feels like stepping into an Apple store that you can live in—calm, bright, and deeply considered.',
+    name: 'Ariel, designer',
+  },
+  {
+    quote: 'The textures, the light, the softness of the air—everything floats. It is hospitality distilled.',
+    name: 'Jonas, founder',
+  },
+  {
+    quote: 'Subtle motion everywhere, yet nothing is distracting. It is the definition of premium quiet.',
+    name: 'Priya, product lead',
+  },
+];
+
+const pricingTiers = [
+  {
+    name: 'Studio',
+    price: '$240',
+    detail: 'Per night, flexible check-in',
+    perks: ['Private glass desk', 'Daily refresh', 'Guided arrival'],
+    highlighted: false,
+  },
+  {
+    name: 'Residence',
+    price: '$380',
+    detail: 'Per night, peak calm',
+    perks: ['Two suites', 'Concierge on call', 'Sunrise wellness ritual'],
+    highlighted: true,
+  },
+  {
+    name: 'Retreat',
+    price: '$520',
+    detail: 'Per night, immersive',
+    perks: ['Full floor', 'Chef curation', 'Late checkout'],
+    highlighted: false,
+  },
+];
+
+const galleryImages = [
+  '25.jpg',
   '1.jpg',
-  '2.jpg',
   '3.jpg',
   '4.jpg',
-  '51.jpg'
+  '10.jpg',
+  '19.jpg',
+  '2.jpg',
+  '51.jpg',
 ];
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section - Airbnb Style */}
-      <section className="pt-20 pb-12 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-            <div>
-              <h1 className="text-5xl md:text-6xl font-semibold text-gray-900 mb-6 leading-tight">
-                Stay at Casa Sage
+    <div className="min-h-screen text-slate-900">
+      <section className="relative overflow-hidden pt-32 pb-20">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute left-1/2 top-10 -translate-x-1/2 w-[70%] h-[70%] rounded-full blur-[120px] bg-[#d8e7ff]/50" />
+          <div className="absolute left-20 bottom-0 w-64 h-64 rounded-full blur-[100px] bg-[#c9ffe9]/50" />
+          <div className="absolute right-10 top-10 w-52 h-52 rounded-full blur-[90px] bg-[#9cc2ff]/40" />
+        </div>
+        <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+          <div className="space-y-8 relative">
+            <Reveal>
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-slate-600 backdrop-blur-xl">
+                Calm hospitality
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_0_6px_rgba(16,185,129,0.25)]" />
+              </div>
+            </Reveal>
+            <Reveal delay={80}>
+              <h1 className="text-5xl md:text-6xl font-semibold leading-[1.05] tracking-tight">
+                Sage Residences — <span className="text-slate-500">quiet luxury</span> crafted with light.
               </h1>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                A beautifully designed apartment in the heart of the city. Perfect for your next getaway.
+            </Reveal>
+            <Reveal delay={120}>
+              <p className="text-lg text-slate-600 max-w-xl">
+                Minimal, glassmorphic suites with soft gradients, floating motion, and a 3D calm that feels distinctly
+                modern.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
+            </Reveal>
+            <Reveal delay={180}>
+              <div className="flex flex-wrap items-center gap-4">
                 <Link
                   href="/book"
-                  className="bg-[#BCB88A] text-white px-8 py-3 rounded-lg text-base font-medium hover:bg-[#9A9770] transition-colors text-center"
+                  className="inline-flex items-center rounded-full bg-gradient-to-r from-[#233457] to-[#1f2e4c] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#1f2e4c]/25 transition-all hover:-translate-y-[2px] hover:shadow-xl hover:shadow-[#1f2e4c]/30"
                 >
-                  Check availability
+                  Reserve your stay
                 </Link>
                 <Link
-                  href="/guide"
-                  className="border border-gray-300 text-gray-700 px-8 py-3 rounded-lg text-base font-medium hover:border-gray-900 transition-colors text-center"
+                  href="/features"
+                  className="inline-flex items-center rounded-full bg-white/70 px-6 py-3 text-sm font-semibold text-slate-900 border border-white/60 backdrop-blur-xl transition-all hover:-translate-y-[2px] hover:shadow-[0_20px_60px_-40px_rgba(15,23,42,0.6)]"
                 >
-                  View guide
+                  See the craft
                 </Link>
               </div>
+            </Reveal>
+            <div className="grid md:grid-cols-3 gap-4">
+              {heroHighlights.map((item, index) => (
+                <Reveal key={item.title} delay={220 + index * 60}>
+                  <GlassCard className="p-4">
+                    <div className="text-sm font-semibold text-slate-900">{item.title}</div>
+                    <p className="text-sm text-slate-600 mt-1 leading-relaxed">{item.detail}</p>
+                  </GlassCard>
+                </Reveal>
+              ))}
             </div>
-            <ImageGallery images={images} showAll={false} />
           </div>
-        </div>
-      </section>
-
-      {/* Where you sleep Section */}
-      <section className="py-16 px-6 border-t border-gray-200">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-semibold text-gray-900 mb-8">Where you sleep</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { name: 'Bedroom 1', image: '4.jpg' },
-              { name: 'Bedroom 2', image: '10.jpg' },
-              { name: 'Bedroom 3', image: '19.jpg' },
-            ].map((bedroom) => (
-              <div key={bedroom.name} className="relative group cursor-pointer">
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-gray-100">
-                  <img
-                    src={`/images/etiwanda/${bedroom.image}`}
-                    alt={bedroom.name}
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
+          <div className="relative">
+            <div className="absolute -right-8 -top-6 h-24 w-24 rounded-full bg-white/70 blur-3xl" />
+            <Reveal delay={120}>
+              <HeroOrb />
+            </Reveal>
+            <Reveal delay={220}>
+              <GlassCard className="absolute -left-10 top-8 max-w-xs p-4 shadow-lg">
+                <div className="text-xs uppercase tracking-[0.2em] text-slate-500 mb-2">Now open</div>
+                <div className="text-lg font-semibold text-slate-900">Sage Tarzana 252</div>
+                <p className="text-sm text-slate-500 mt-1">Book direct for the calmest arrival.</p>
+              </GlassCard>
+            </Reveal>
+            <Reveal delay={260}>
+              <GlassCard className="absolute -right-6 bottom-10 max-w-xs p-4 shadow-lg">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-sm text-slate-500">Occupancy</div>
+                    <div className="text-2xl font-semibold text-slate-900">4 guests</div>
+                  </div>
+                  <div className="h-12 w-12 rounded-full bg-gradient-to-br from-white to-[#d8e7ff] shadow-sm flex items-center justify-center">
+                    <div className="h-8 w-8 rounded-full bg-slate-900" />
+                  </div>
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-gray-900">{bedroom.name}</h3>
-              </div>
-            ))}
+              </GlassCard>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Features Section - Airbnb Style */}
-      <section className="py-16 px-6 bg-white border-t border-gray-200">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            <div>
-              <div className="mb-4">
-                <svg className="w-8 h-8 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Prime location</h3>
-              <p className="text-gray-600 leading-relaxed">Centrally located with easy access to attractions and amenities</p>
-            </div>
-            <div>
-              <div className="mb-4">
-                <svg className="w-8 h-8 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Fully equipped</h3>
-              <p className="text-gray-600 leading-relaxed">Everything you need for a comfortable stay, from kitchen to entertainment</p>
-            </div>
-            <div>
-              <div className="mb-4">
-                <svg className="w-8 h-8 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">24/7 support</h3>
-              <p className="text-gray-600 leading-relaxed">Round-the-clock assistance for any questions or concerns</p>
-            </div>
+      <section className="max-w-6xl mx-auto px-6 py-20 space-y-10">
+        <Reveal>
+          <div className="flex items-center justify-between">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Features with glass calm</h2>
+            <div className="hidden md:block gradient-line w-24" />
           </div>
+        </Reveal>
+        <div className="grid md:grid-cols-3 gap-6">
+          {featureCards.map((feature, index) => (
+            <Reveal key={feature.title} delay={index * 70}>
+              <GlassCard className="p-6 group">
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="h-10 w-10 rounded-2xl bg-white/80 border border-white/60 shadow-sm flex items-center justify-center text-slate-900">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-lg font-semibold">{feature.title}</span>
+                </div>
+                <p className="text-slate-600 leading-relaxed group-hover:text-slate-800 transition-colors">
+                  {feature.copy}
+                </p>
+              </GlassCard>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      {/* Amenities Section - Airbnb Style */}
-      <section className="py-16 px-6 border-t border-gray-200">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-8">What this place offers</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { name: 'WiFi', icon: '📶' },
-              { name: 'Air conditioning', icon: '❄️' },
-              { name: 'Heating', icon: '🔥' },
-              { name: 'Kitchen', icon: '🍳' },
-              { name: 'Washer', icon: '🧺' },
-              { name: 'Free parking', icon: '🅿️' },
-              { name: 'TV', icon: '📺' },
-              { name: 'Workspace', icon: '💻' },
-            ].map((amenity) => (
-              <div key={amenity.name} className="flex items-center space-x-3">
-                <span className="text-2xl">{amenity.icon}</span>
-                <span className="text-gray-700 font-medium">{amenity.name}</span>
-              </div>
-            ))}
-          </div>
+      <section className="relative py-24">
+        <div className="absolute inset-0 parallax-bg" style={{ backgroundImage: 'linear-gradient(120deg, #d8e7ff 0%, #f8f7f4 50%, #c9ffe9 100%)', opacity: 0.4 }} />
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 noise" />
+        </div>
+        <div className="max-w-6xl mx-auto px-6 relative">
+          <GlassCard className="p-10 lg:p-14 bg-white/80">
+            <div className="grid lg:grid-cols-2 gap-10 items-center">
+              <Reveal>
+                <div>
+                  <div className="text-sm uppercase tracking-[0.2em] text-slate-500 mb-3">Full-bleed calm</div>
+                  <h3 className="text-3xl font-semibold text-slate-900 mb-4 leading-tight">
+                    A cinematic pause between city and sky.
+                  </h3>
+                  <p className="text-slate-600 leading-relaxed">
+                    Soft gradients, diffused glass, and parallax layers let you move through the space with ease. Every
+                    section floats, every shadow is kind.
+                  </p>
+                </div>
+              </Reveal>
+              <Reveal delay={80}>
+                <div className="relative overflow-hidden rounded-3xl h-72 bg-gradient-to-br from-white/60 via-[#9cc2ff]/40 to-slate-900/70">
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.7),transparent_35%)]" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(11,18,36,0.35),transparent_35%)]" />
+                  <div className="absolute inset-0 bg-white/10 backdrop-blur-3xl" />
+                  <div className="absolute inset-10 rounded-3xl border border-white/50" />
+                  <div className="absolute inset-0 glow-ring animate-[pulse-soft_6s_ease-in-out_infinite]" />
+                </div>
+              </Reveal>
+            </div>
+          </GlassCard>
         </div>
       </section>
 
-      {/* CTA Section - Airbnb Style */}
-      <section className="py-16 px-6 border-t border-gray-200 bg-gray-50">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-semibold text-gray-900 mb-4">Ready to book?</h2>
-          <p className="text-lg text-gray-600 mb-8">
-            Book directly and save on booking fees
-          </p>
-          <Link
-            href="/book"
-            className="inline-block bg-[#BCB88A] text-white px-8 py-3 rounded-lg text-base font-medium hover:bg-[#9A9770] transition-colors"
-          >
-            Check availability
-          </Link>
+      <section className="max-w-6xl mx-auto px-6 py-20 space-y-10">
+        <Reveal>
+          <div className="flex items-center justify-between">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Voices that stayed</h2>
+            <div className="hidden md:block gradient-line w-24" />
+          </div>
+        </Reveal>
+        <div className="grid md:grid-cols-3 gap-6">
+          {testimonials.map((item, index) => (
+            <Reveal key={item.name} delay={index * 90}>
+              <GlassCard className="p-6 flex flex-col gap-4">
+                <p className="text-slate-800 text-lg leading-relaxed">“{item.quote}”</p>
+                <div className="text-sm text-slate-500">— {item.name}</div>
+              </GlassCard>
+            </Reveal>
+          ))}
         </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-6 pb-20 space-y-10">
+        <Reveal>
+          <div className="flex items-center justify-between">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Pricing, simplified</h2>
+            <div className="hidden md:block gradient-line w-24" />
+          </div>
+        </Reveal>
+        <div className="grid md:grid-cols-3 gap-6">
+          {pricingTiers.map((tier, index) => (
+            <Reveal key={tier.name} delay={index * 80}>
+              <GlassCard
+                className={[
+                  'p-8 h-full flex flex-col justify-between',
+                  tier.highlighted ? 'bg-white/80 shadow-[0_35px_140px_-70px_rgba(15,23,42,0.8)] border border-slate-900/10' : '',
+                ].join(' ')}
+              >
+                <div className="space-y-4">
+                  <div className="text-sm uppercase tracking-[0.2em] text-slate-500">{tier.name}</div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-4xl font-semibold text-slate-900">{tier.price}</span>
+                    <span className="text-slate-500 text-sm">night</span>
+                  </div>
+                  <p className="text-slate-600">{tier.detail}</p>
+                  <ul className="space-y-2">
+                    {tier.perks.map((perk) => (
+                      <li key={perk} className="flex items-center gap-2 text-sm text-slate-700">
+                        <span className="h-1.5 w-1.5 rounded-full bg-slate-900" />
+                        {perk}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <Link
+                  href="/book"
+                  className={[
+                    'mt-6 inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold transition-all',
+                    tier.highlighted
+                      ? 'bg-gradient-to-r from-[#233457] to-[#1f2e4c] text-white shadow-lg shadow-[#1f2e4c]/25 hover:-translate-y-[2px]'
+                      : 'bg-white/70 text-slate-900 border border-white/60 hover:-translate-y-[2px]',
+                  ].join(' ')}
+                >
+                  Reserve
+                </Link>
+              </GlassCard>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-6 pb-24 space-y-8">
+        <Reveal>
+          <div className="flex items-center justify-between">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Gallery preview</h2>
+            <Link href="/gallery" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
+              View all →
+            </Link>
+          </div>
+        </Reveal>
+        <Reveal delay={60}>
+          <GlassCard className="p-4">
+            <ImageGallery images={galleryImages} showAll={false} />
+          </GlassCard>
+        </Reveal>
       </section>
     </div>
   );
